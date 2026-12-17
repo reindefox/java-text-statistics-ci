@@ -10,13 +10,14 @@ RUN mvn --batch-mode --no-transfer-progress dependency:go-offline
 
 # Добавляем исходный код приложения и собираем исполняемый JAR.
 COPY src ./src
-RUN mvn --batch-mode --no-transfer-progress -DskipTests package
+RUN mvn --batch-mode --no-transfer-progress -DskipTests package \
+    && cp target/java-text-statistics-*.jar /workspace/app.jar
 
 # Этап выполнения: включаются только JRE и исполняемый JAR.
 FROM eclipse-temurin:17-jre-jammy AS runtime
 WORKDIR /app
 
-COPY --from=build /workspace/target/java-text-statistics-1.0.0.jar /app/app.jar
+COPY --from=build /workspace/app.jar /app/app.jar
 
 # Запуск от имени непривилегированного пользователя (не root).
 USER 10001:10001

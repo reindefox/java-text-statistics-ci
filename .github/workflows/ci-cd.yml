@@ -30,7 +30,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: java-text-statistics-${{ github.sha }}
-          path: target/java-text-statistics-1.0.0.jar
+          path: target/java-text-statistics-*.jar
           if-no-files-found: error
           retention-days: 14
 
