@@ -6,7 +6,7 @@
 
     <groupId>io.github.sample</groupId>
     <artifactId>java-text-statistics</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <name>Java Text Statistics</name>
     <description>A small cross-platform Java application that analyzes text.</description>
 
